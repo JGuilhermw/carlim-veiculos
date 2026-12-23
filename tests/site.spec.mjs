@@ -1,0 +1,18 @@
+import { test, expect } from '@playwright/test';
+const url = 'file://' + process.cwd() + '/index.html';
+test('sem rolagem lateral e sem erro', async ({ page }) => { const e = []; page.on('pageerror', x => e.push(x));
+  for (const w of [320, 360, 768, 900, 1100, 1440]) { await page.setViewportSize({ width: w, height: 800 }); await page.goto(url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${w}px`).toBeLessThanOrEqual(0); } expect(e).toEqual([]); });
+test('mensagem de venda', async ({ page }) => { await page.goto(url);
+  await page.getByRole('link', { name: 'Oferecer meu carro' }).click(); await page.getByLabel('Seu nome').fill('Ana');
+  await page.getByLabel('Seu carro e o ano').fill('Gol 2013'); await page.getByLabel('Quilometragem').fill('80 mil km');
+  const h = decodeURIComponent(await page.locator('#enviar').getAttribute('href'));
+  expect(h).toContain('wa.me/5599981399525'); expect(h).toContain('Aqui é Ana. Quero vender meu Gol 2013, com 80 mil km.');
+  await expect(page.getByLabel('Quanto quer gastar')).toBeHidden(); });
+test('setas dos vendidos', async ({ page }) => { await page.goto(url); await expect(page.locator('#ant')).toBeDisabled(); await page.locator('#prox').click(); await expect(page.locator('#ant')).toBeEnabled(); });
+test('horário', async ({ page }) => { await page.goto(url); const s = d => page.evaluate(x => estado(new Date(x)), d);
+  expect(await s('2026-12-23T17:59:00-03:00')).toContain('Aberto'); expect(await s('2026-12-23T18:00:00-03:00')).toContain('amanhã');
+  expect(await s('2026-12-26T13:00:00-03:00')).toContain('segunda'); expect(await s('2026-12-27T10:00:00-03:00')).toContain('amanhã'); });
+test('fotos do carro', async ({ page }) => { await page.goto(url); await page.getByRole('button', { name: /HB20.*Ver 4 fotos/s }).click();
+  await expect(page.locator('#c0')).toBeVisible(); await page.getByRole('button', { name: 'Ver foto: Interior do HB20' }).click();
+  await expect(page.locator('#c0 .palco svg')).toHaveAttribute('aria-label', /Interior/); await page.keyboard.press('Escape'); await expect(page.locator('#c0')).toBeHidden(); });

@@ -1,0 +1,20 @@
+{
+  "name": "carlim-veiculos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/knewave": "^5.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
