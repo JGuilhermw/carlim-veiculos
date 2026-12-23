@@ -11,7 +11,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
     "@fontsource/knewave": "^5.3.1"
   },
   "devDependencies": {

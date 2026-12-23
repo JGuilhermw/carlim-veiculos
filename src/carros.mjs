@@ -2,14 +2,14 @@
 // tinta = o ano pintado no vidro; x, y, tam, giro = posição sobre a foto
 export const ZAP = '5599981399525';
 export const disponiveis = [
-  { nome: 'Hyundai HB20 Vision', ano: '2021/2022', km: '45.000 km',
+  { nome: 'Hyundai HB20 Vision', titulo: 'HB20 Vision', ano: '2021/2022', km: '45.000 km',
     itens: ['Bancos em couro', 'Ótimo estado de conservação'],
     fotos: [
-      { src: 'hb20-frente', w: 1080, h: 810, dy: -285, ih: 1332, alt: 'HB20 cinza de frente, no pátio da loja', tinta: { t: '21/22', x: 535, y: 227, tam: 160 } },
       { src: 'hb20-traseira', w: 1080, h: 666, alt: 'HB20 cinza visto de trás, no pátio da loja' },
       { src: 'hb20-lateral', w: 538, h: 536, alt: 'HB20 cinza de frente e de lado' },
+      { src: 'hb20-frente', w: 1080, h: 810, dy: -285, ih: 1332, alt: 'HB20 cinza de frente, no pátio da loja', tinta: { t: '21/22', x: 535, y: 227, tam: 160 } },
       { src: 'hb20-interior', w: 536, h: 536, alt: 'Interior do HB20: volante, câmbio manual e bancos em couro' } ] },
-  { nome: 'Fiat Mobi', ano: '2024', km: 'Baixa quilometragem',
+  { nome: 'Fiat Mobi', titulo: 'Mobi', ano: '2024', km: 'Baixa quilometragem',
     itens: ['Econômico no dia a dia', 'Compacto, fácil de estacionar'],
     fotos: [
       { src: 'mobi-frente', w: 1080, h: 810, alt: 'Fiat Mobi preto de frente, no pátio da loja', tinta: { t: '2024', x: 575, y: 205, tam: 118, giro: 2 } },

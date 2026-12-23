@@ -1,34 +1,20 @@
 # Carlim Veículos: guia visual
 
-Loja de usados em Caxias, MA. A página é clara e direta: ação primeiro, fotos reais do pátio logo depois.
+**Ideia da página:** troca. Metade do carro do cliente, metade do carro da loja, e a pessoa arrasta a linha.
 
 ## Cores
-| Nome | Hex | Uso |
-|---|---|---|
-| Vermelho Carlim | `#C5162C` | Botão principal, seleção e no máximo um bloco por seção |
-| Vermelho escuro | `#A30F22` | Botão com o mouse em cima |
-| Preto | `#101112` | Texto, barra de busca, botão secundário |
-| Cinza de apoio | `#5B5F62` | Texto secundário |
-| Fundo | `#F2F2F1` | Página |
-| Branco | `#FFFFFF` | Blocos e menu |
+Preto `#0B0B0C`, vermelho `#D0142C`, branco quebrado `#F1EFEA` e branco. Sempre em blocos chapados, de borda a borda.
 
 ## Letras
-- Archivo em tudo. Títulos: peso 700, largura 108%, entrelinha perto de 1.
-- Knewave só no que está "pintado" no vidro: ano do carro ou "vendido".
-- Título da abertura em até duas linhas no computador.
+- Anybody, peso 900, bem larga: palavras curtas e enormes.
+- Barlow 500 e 700: todo o resto.
+- Knewave: só o que está pintado no vidro (ano ou "vendido").
 
-## Forma e espaço
-- Cantos: 16 px nos blocos e fotos, 10 px nos botões. Sem sombra.
-- Botões com pelo menos 48 px de altura.
+## Forma
+Cantos retos. Sem cartão, sem sombra, sem fundo cinza claro com caixas brancas. Foto encosta na borda.
 
-## Fotos
-- Sempre fotos da própria loja, com placa coberta.
-- Nome, ano e quilometragem embaixo da foto, nunca por cima.
-
-## Movimento
-- Uma animação na entrada: o ano sendo pintado no vidro do primeiro carro.
-- O resto só responde ao toque ou ao mouse. Quem pede menos movimento vê tudo parado.
+## Recortes da abertura
+`src/img/r-*.webp`, 1000 x 840, carro de frente, corpo com 940 px de largura e para-choque em y = 820. Seguindo isso, qualquer carro encaixa no outro.
 
 ## Textos
-- Frases curtas. O botão diz o que faz: "Pedir simulação", "Abrir no mapa".
-- Não prometer aprovação, prazo ou desconto que a loja não confirmou.
+Poucas palavras. Não prometer aprovação, prazo ou desconto que a loja não confirmou.
