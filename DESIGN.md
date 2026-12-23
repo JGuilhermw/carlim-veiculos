@@ -9,3 +9,4 @@ Site de loja de carros (busca, banner, filtros, contato) com a troca de carro co
 - **Banner:** `fundo.webp` é o galpão da loja, sem carro. Os recortes `r-*.webp` entram por cima.
 - **Troca:** os recortes de frente têm 1000 x 840, com o carro centralizado, para um encaixar no outro.
 - **Textos:** não prometer aprovação, prazo, estoque ou desconto que a loja não confirmou.
+- **Rolagem:** a linha da Troca anda, as palavras dos serviços acendem e o "Vem ver" alarga conforme a página desce. Quem pede menos movimento no aparelho vê tudo parado.

@@ -13,3 +13,8 @@ test('troca', async ({ page }) => { await page.setViewportSize({ width: 1440, he
   const b = await page.locator('#troca').boundingBox(); const y = b.y + b.height * .5; await page.mouse.move(700, y); await page.mouse.down(); await page.mouse.move(360, y, { steps: 5 }); await page.mouse.up(); await expect(page.locator('#pega')).toHaveAttribute('aria-valuenow', '25'); });
 test('horário', async ({ page }) => { await page.goto(url); const s = d => page.evaluate(x => estado(new Date(x)), d);
   expect(await s('2026-12-23T17:59:00-03:00')).toContain('Aberto'); expect(await s('2026-12-26T13:00:00-03:00')).toContain('segunda'); expect(await s('2026-12-27T10:00:00-03:00')).toContain('amanhã'); });
+test('animação na rolagem', async ({ page }) => { await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(url); const x = () => page.locator('#pega').getAttribute('aria-valuenow').then(Number);
+  const vai = f => page.evaluate(k => { const r = document.getElementById('troca').getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight * k, behavior: 'instant' }); }, f);
+  await vai(1.1); await page.waitForTimeout(150); expect(await x()).toBeGreaterThan(80); await vai(.5); await page.waitForTimeout(150); expect(await x()).toBe(50);
+  await page.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); await page.waitForTimeout(150); expect(await page.locator('.vem').evaluate(e => e.style.getPropertyValue('--p'))).toBe('1.000'); });
+test('sem animação para quem prefere', async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(url); await expect(page.locator('html')).not.toHaveClass(/anda/); await expect(page.locator('#pega')).toHaveAttribute('aria-valuenow', '50'); });
