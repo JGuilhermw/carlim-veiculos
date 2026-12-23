@@ -1,20 +1,10 @@
 # Carlim Veículos: guia visual
 
-**Ideia da página:** troca. Metade do carro do cliente, metade do carro da loja, e a pessoa arrasta a linha.
+Site de loja de carros: busca, banner, cartões dos carros, serviços e contato.
 
-## Cores
-Preto `#0B0B0C`, vermelho `#D0142C`, branco quebrado `#F1EFEA` e branco. Sempre em blocos chapados, de borda a borda.
-
-## Letras
-- Anybody, peso 900, bem larga: palavras curtas e enormes.
-- Barlow 500 e 700: todo o resto.
-- Knewave: só o que está pintado no vidro (ano ou "vendido").
-
-## Forma
-Cantos retos. Sem cartão, sem sombra, sem fundo cinza claro com caixas brancas. Foto encosta na borda.
-
-## Recortes da abertura
-`src/img/r-*.webp`, 1000 x 840, carro de frente, corpo com 940 px de largura e para-choque em y = 820. Seguindo isso, qualquer carro encaixa no outro.
-
-## Textos
-Poucas palavras. Não prometer aprovação, prazo ou desconto que a loja não confirmou.
+- **Cores:** vermelho `#D5121E`, preto `#0E0F11`, branco e cinza claro `#F5F6F7`.
+- **Letras:** Barlow Semi Condensed 800 nos títulos, Barlow 500 e 700 no resto.
+- **Ícones:** Lucide, sempre em linha.
+- **Banner:** `fundo.webp` é o galpão da loja, sem carro. Os recortes `r-*.webp` entram por cima.
+- **Troca:** os recortes de frente têm 1000 x 840, com o carro centralizado, para um encaixar no outro.
+- **Textos:** não prometer aprovação, prazo, estoque ou desconto que a loja não confirmou.
